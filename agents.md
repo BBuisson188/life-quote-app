@@ -498,3 +498,7 @@ When first opening this project:
    * warning prioritization
    * product list/options
 5. Only then begin edits.
+
+### Child rider conversion quoting
+
+New Business General health includes Child rider conversion: PowerTerm only, age 25, Class 7 regardless of sex or tobacco use. Default the term to 35 years on selection, but keep it editable. Do not add conversion coverage limits or base-versus-rider restrictions. Omit ordinary new-business underwriting requirements for this selection. Preserve conversion selection through saved options, sharing, CRM/email and summaries. Reference monthly PowerTerm 35-year premiums including the policy fee: $25,000 = $13.02; $50,000 = $20.63; $75,000 = $28.23; $100,000 = $35.84; $125,000 = $43.44. Existing rate-book rounding matches all five; do not change regular quote rounding.

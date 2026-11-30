@@ -687,6 +687,7 @@
       <li>Very healthy always estimates from the best quotable class through standard; underwriting determines final eligibility.</li>
       <li>A specifically selected upgraded class requires at least $150,000 of total coverage for that insured.</li>
       <li>Specific-class choices are limited by product and sex. Class 7 is reserved for child-rider conversions.</li>
+      <li>Child rider conversion uses PowerTerm, age 25 and Class 7 for either sex and tobacco status. The term starts at 35 years and can be changed.</li>
     </ul>
   </div>
 </dialog>
@@ -751,6 +752,7 @@
         <option value="standard" selected>Generally healthy</option>
         <option value="concerns">Some health concerns</option>
         <option value="exact">Choose a specific class</option>
+        <option value="conversion">Child rider conversion</option>
       </select>
     </div>
 
@@ -957,6 +959,7 @@
   }
 
   function issueAge(state) {
+    if (state.health === 'conversion') return 25;
     if (state.ageMode === 'dob') return ageLastBirthday(state.dob);
     if (state.age === '' || state.age === undefined) return null;
     const age = Number(state.age);
@@ -1044,6 +1047,12 @@
   }
 
   function quoteInsured(state, billingMode = document.getElementById('billingMode').value) {
+    if (state.health === 'conversion') {
+      const conversion = { ...state, lines:state.lines.map(line => ({ ...line, product:'PowerTerm' })) };
+      const quote = quoteForClass(conversion, 7, billingMode);
+      if (quote.error) return quote;
+      return { low:quote.modal, high:quote.modal, totalCoverage:quote.totalCoverage };
+    }
     if (state.tobacco === 'yes' && state.health !== 'exact') {
       const quote = quoteForClass(state, tobaccoClass(state.sex), billingMode);
       if (quote.error) return quote;
@@ -1068,6 +1077,7 @@
   }
 
   function coverageEligibilityWarnings(state) {
+    if (state.health === 'conversion') return [];
     const age = issueAge(state);
     const totalCoverage = insuredCoverage(state);
     if (age === null || totalCoverage <= 0) return [];
@@ -1116,6 +1126,7 @@
   }
 
   function underwritingSummary(state) {
+    if (state.health === 'conversion') return '';
     const age = issueAge(state);
     const totalCoverage = insuredCoverage(state);
     if (age === null || totalCoverage <= 0) return '';
@@ -1140,6 +1151,9 @@
   }
 
   function healthPresentation(state) {
+    if (state.health === 'conversion') {
+      return { copy:'Child rider conversion uses PowerTerm at age 25, Class 7, regardless of sex or tobacco use.', pill:'Class 7' };
+    }
     if (state.tobacco === 'yes' && state.health !== 'exact') {
       return { copy: 'Tobacco estimate uses the standard tobacco class.', pill: `Class ${tobaccoClass(state.sex)}` };
     }
@@ -1164,8 +1178,12 @@
     const line = fragment.querySelector('.coverage-line');
     const state = insuredState[insuredKey];
     const lineState = initial;
+    if (state.health === 'conversion') {
+      lineState.product = 'PowerTerm';
+      lineState.term = lineState.term || '35';
+    }
     line.querySelector('[data-line-field="product"]').value = lineState.product || 'PowerTerm';
-    line.querySelector('[data-line-field="term"]').value = lineState.term || '20';
+    line.querySelector('[data-line-field="term"]').value = lineState.term || (state.health === 'conversion' ? '35' : '20');
     line.querySelector('[data-line-field="amount"]').value = lineState.amount || '';
     line.querySelectorAll('[data-line-field]').forEach(input => {
       const updateLine = () => {
@@ -1196,6 +1214,23 @@
 
   function updateInsuredCard(card, insuredKey) {
     const state = insuredState[insuredKey];
+    const conversion = state.health === 'conversion';
+    if (conversion) {
+      state.ageMode = 'age';
+      state.age = '25';
+      state.lines.forEach(line => { line.product = 'PowerTerm'; });
+    }
+    card.querySelectorAll('[data-field="ageMode"]').forEach(input => {
+      input.checked = state.ageMode === input.value;
+      input.disabled = conversion;
+    });
+    const displayedAge = card.querySelector('[data-field="age"]');
+    displayedAge.value = state.age;
+    displayedAge.disabled = conversion;
+    card.querySelectorAll('[data-line-field="product"]').forEach(input => {
+      input.disabled = conversion;
+      if (conversion) input.value = 'PowerTerm';
+    });
     const dobInput = card.querySelector('[data-field="dob"]');
     const ageInput = card.querySelector('[data-field="age"]');
     const usingDob = state.ageMode === 'dob';
@@ -1233,7 +1268,12 @@
         input.value = state[field] || input.value;
       }
       const handler = () => {
+        const enteringConversion = field === 'health' && input.value === 'conversion' && state.health !== 'conversion';
         state[field] = input.type === 'checkbox' ? input.checked : input.value;
+        if (enteringConversion) {
+          state.lines.forEach(line => { line.product = 'PowerTerm'; line.term = '35'; });
+          body.querySelectorAll('[data-line-field="term"]').forEach(select => { select.value = '35'; });
+        }
         if ((field === 'sex' || field === 'tobacco') && !state.exactClassTouched) state.exactClass = String(standardClass(state));
         if (field === 'exactClass') state.exactClassTouched = true;
         if (field === 'child') body.querySelector('[data-role="childAmountWrap"]').classList.toggle('hidden', !input.checked);

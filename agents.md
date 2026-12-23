@@ -505,7 +505,7 @@ New Business General health includes Child rider conversion: PowerTerm only, age
 
 ### Grouped product selection and Custom Protection Plus
 
-End-of-term product selection groups C4, C5, T.Now, C6 and C Plus. Show the Term dropdown for grouped products only; IBR is a term option for each family where allowed. A newly selected family defaults to 20 years. Keep existing complete product IDs in saved data, shared links, and rate logic. The desktop tab order includes the Term dropdown immediately after Product when present.
+End-of-term product selection groups C4, C5, T.Now, C6 and C Plus. Show the Term dropdown for grouped products only; IBR is a term option for each family where allowed. Newly selected C4, C5, T.Now and C6 families default to 10 years; C Plus and other grouped families default to 20 years. Keep existing complete product IDs in saved data, shared links, and rate logic. The desktop tab order includes the Term dropdown immediately after Product when present.
 
 C Plus uses PLA-95 (10.02), Custom Protection Plus, from the user's Rate Books folder. Product IDs are `C+-10`, `C+-15`, `C+-20`, `C+-25` and `C+-IBR`. Classes P, N, T, combined non-IBR banding, per-insured preferred eligibility, $75 primary policy fee, and modal factors apply. Follow PLA-95's own high-cent rounding. Source worked first-year monthly examples: 10 = $45.94; 15 = $60.06; 20 = $69.46; 25 = $77.58. Initial rates are on printed pp. 21, 24–26; subsequent scheduled rates on pp. 21, 27; original and subsequent waiver on p. 29. Use scheduled rates only. Waiver uses primary insurance age and insured class, initial and subsequent table periods, ending at 60. Child rider uses existing $6.50/$0.30 rates.
 

@@ -5024,7 +5024,9 @@ function bindDynamicInputs() {
     const changeHandler = () => {
       if (field === 'product') {
         const terms = productTerms(el.value, Number(index));
-        line.product = PRODUCT_GROUPS.includes(el.value) ? (terms.includes(`${el.value}-20`) ? `${el.value}-20` : terms[0]) : el.value;
+        const defaultYears = ['C4','C5','T.Now','C6'].includes(el.value) ? 10 : 20;
+        const defaultTerm = `${el.value}-${defaultYears}`;
+        line.product = PRODUCT_GROUPS.includes(el.value) ? (terms.includes(defaultTerm) ? defaultTerm : terms[0]) : el.value;
       } else if (field === 'productTerm') {
         line.product = el.value;
       } else {

@@ -20,6 +20,8 @@ The main goal is to keep the project **simple, stable, and easy to hand off**. D
 
 * Publish requested app updates for the user to test on the online site unless the user specifically asks for a local preview. The user does not have a convenient local testing workflow and explicitly confirmed this preference on November 16, 2026. Run implementation checks before publishing, then verify the live site.
 
+* Every published app update must automatically advance the shared release version and set the actual release date (local Eastern time) on both quote pages, even if only one calculator changed. Update `APP.VERSION`, `APP.VERSION_DATE`, and the static `metaVersion` fallback in `index.html`, plus the `appVersion` footer in `new-quote.html`, in the same release commit before publishing. Verify both published calculator pages display the matching version and date. Do not wait for the user to request this separately. Version 1.62, dated December 23, 2026, includes the analytics, permanent sharing links, child rider conversion, grouped products, and Custom Protection Plus updates since version 1.61.
+
 * The user often wants a plain-English explanation first, then the actual build/update.
 * The user does **not** want long code dumps unless explicitly requested.
 * Keep explanations practical and focused on what changed, why it changed, and what to test.
